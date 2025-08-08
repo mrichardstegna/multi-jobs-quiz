@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>11Alive Multiple Jobs Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      max-width: 750px;
+      margin: auto;
+    }
+    .quiz-container {
+      background: #fff;
+      border: 2px solid #003DA5;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .question {
+      display: none;
+    }
+    .question.active {
+      display: block;
+    }
+    h1 {
+      color: #003DA5;
+    }
+    .option-btn {
+      display: block;
+      background: #003DA5;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 15px;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    .option-btn:hover {
+      background: #002b73;
+    }
+    .result {
+      display: none;
+    }
+    .bar-chart {
+      margin-top: 20px;
+    }
+    .bar {
+      height: 24px;
+      margin: 6px 0;
+      background: #003DA5;
+      color: #fff;
+      text-align: right;
+      padding-right: 10px;
+      line-height: 24px;
+      border-radius: 4px;
+    }
+    .bar.red {
+      background: #E31837;
+    }
+    .share-text {
+      background: #eee;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+    .copy-btn {
+      background: #E31837;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Do You Have a Second Job?</h1>
+    <div id="q1" class="question active">
+      <p>Do you currently have more than one job?</p>
+      <button class="option-btn" onclick="answer('q1','yes')">Yes</button>
+      <button class="option-btn" onclick="answer('q1','no')">No</button>
+    </div>
+    <div id="q2" class="question">
+      <p>If yes, why?</p>
+      <button class="option-btn" onclick="answer('q2','extra income')">Extra income</button>
+      <button class="option-btn" onclick="answer('q2','cost of living')">Cover living costs</button>
+      <button class="option-btn" onclick="answer('q2','passion')">Passion project</button>
+      <button class="option-btn" onclick="answer('q2','other')">Other</button>
+    </div>
+    <div id="q3" class="question">
+      <p>How many hours a week do you work in total?</p>
+      <button class="option-btn" onclick="answer('q3','0-40')">0–40</button>
+      <button class="option-btn" onclick="answer('q3','41-50')">41–50</button>
+      <button class="option-btn" onclick="answer('q3','51+')">51+</button>
+    </div>
+    <div id="q4" class="question">
+      <p>Which field is your second job in?</p>
+      <button class="option-btn" onclick="answer('q4','hospitality')">Hospitality</button>
+      <button class="option-btn" onclick="answer('q4','healthcare')">Health care</button>
+      <button class="option-btn" onclick="answer('q4','transportation')">Transportation</button>
+      <button class="option-btn" onclick="answer('q4','education')">Education</button>
+      <button class="option-btn" onclick="answer('q4','other')">Other</button>
+    </div>
+    <div id="q5" class="question">
+      <p>Do you think you’ll keep both jobs next year?</p>
+      <button class="option-btn" onclick="answer('q5','yes')">Yes</button>
+      <button class="option-btn" onclick="answer('q5','no')">No</button>
+      <button class="option-btn" onclick="answer('q5','unsure')">Not sure</button>
+    </div>
+    <div id="result" class="result">
+      <h2>Your Quiz Result</h2>
+      <p id="summary"></p>
+      <div class="bar-chart">
+        <div class="bar" id="bar-multi" style="width: 7.7%;">7.7% Multi-job</div>
+        <div class="bar red" id="bar-single" style="width: 92.3%;">92.3% Single-job</div>
+      </div>
+      <div class="share-text" id="share-text"></div>
+      <button class="option-btn" onclick="retake()">Retake Quiz</button>
+      <button class="copy-btn" onclick="copyShare()">Copy result text</button>
+      <p style="font-size:12px; color:#666; margin-top:10px;">Source: LendingTree study (Aug. 5, 2025)</p>
+    </div>
+  </div>
+  <script>
+    const answers = {};
+    const questions = ['q1','q2','q3','q4','q5'];
+    function answer(question, value) {
+      answers[question] = value;
+      document.getElementById(question).classList.remove('active');
+      const currentIndex = questions.indexOf(question);
+      if (question === 'q1' && value === 'no') {
+        showResult();
+        return;
+      }
+      const nextIndex = currentIndex + 1;
+      if (nextIndex < questions.length) {
+        document.getElementById(questions[nextIndex]).classList.add('active');
+      } else {
+        showResult();
+      }
+    }
+    function showResult() {
+      questions.forEach(q => {
+        document.getElementById(q).classList.remove('active');
+      });
+      const resultDiv = document.getElementById('result');
+      resultDiv.style.display = 'block';
+      const hasSecondJob = answers['q1'] === 'yes';
+      const summary = document.getElementById('summary');
+      if (hasSecondJob) {
+        summary.textContent = "You reported having more than one job. According to a recent LendingTree study, about 7.7% of Atlanta workers do the same, compared to a national average of 5.3%.";
+      } else {
+        summary.textContent = "You reported having only one job. In Atlanta, the majority of workers (around 92.3%) have just one job.";
+      }
+      document.getElementById('bar-multi').style.width = '7.7%';
+      document.getElementById('bar-single').style.width = '92.3%';
+      document.getElementById('share-text').textContent = summary.textContent;
+    }
+    function retake() {
+      location.reload();
+    }
+    function copyShare() {
+      const text = document.getElementById('share-text').textContent;
+      if (!navigator.clipboard) {
+        alert('Copying is not supported in this browser.');
+        return;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Copied to clipboard!');
+      }).catch(err => {
+        console.error('Error copying text', err);
+      });
+    }
+  </script>
+</body>
+</html>
